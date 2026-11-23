@@ -1,0 +1,36 @@
+# --- Private working files (never published) ---
+# Certification guide, drafts and archives
+Certification-steps/
+*.docx
+*.zip
+# Private notes and authoring skill
+CP00 *.md
+skill/
+
+# --- Power BI local state ---
+# cache.abf is kept on purpose so the demo opens with data loaded
+**/.pbi/localSettings.json
+*.pbix.bak
+
+# --- Visual build output (also required by Power BI certification) ---
+node_modules/
+.tmp/
+dist/
+*.pbiviz
+
+# --- Test output ---
+SurvBI.Visual/tests/screens/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# --- Environments and editors ---
+.env
+.env.*
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

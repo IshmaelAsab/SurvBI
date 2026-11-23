@@ -1,0 +1,25 @@
+{
+  "visual": {
+    "name": "survBI",
+    "displayName": "SurvBI",
+    "guid": "survBI2DEA05B69E66496F81B1676E5CEA7AFB",
+    "visualClassName": "Visual",
+    "version": "1.2.0.2",
+    "description": "Survival analysis of telecom churn: survival S(t) and cumulative churn 1 − S(t) (Kaplan–Meier estimator), cumulative hazard H(t) (Nelson–Aalen estimator), confidence bands, censor marks, numbers at risk, median survival and a log-rank test across cohorts. Computes from customer-level rows (ID, tenure, churn flag, optional cohort, optional delayed-entry time for left-truncated data) and refuses to estimate on incomplete data.",
+    "supportUrl": "https://github.com/IshmaelAsab/SurvBI/issues",
+    "gitHubUrl": "https://github.com/IshmaelAsab/SurvBI"
+  },
+  "apiVersion": "5.3.0",
+  "author": {
+    "name": "SurvBI",
+    "email": "ishmael.asabere@gmail.com"
+  },
+  "assets": {
+    "icon": "assets/icon.png"
+  },
+  "style": "style/visual.css",
+  "capabilities": "capabilities.json",
+  "dependencies": null,
+  "stringResources": [],
+  "version": "1.2.0.2"
+}

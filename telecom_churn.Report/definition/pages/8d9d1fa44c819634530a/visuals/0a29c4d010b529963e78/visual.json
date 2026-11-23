@@ -1,0 +1,142 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "0a29c4d010b529963e78",
+  "position": {
+    "x": 1110,
+    "y": 670,
+    "z": 5000,
+    "height": 400,
+    "width": 800,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "survBI2DEA05B69E66496F81B1676E5CEA7AFB",
+    "query": {
+      "queryState": {
+        "id": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "customer_id"
+                }
+              },
+              "queryRef": "telecom_churn_model.customer_id",
+              "nativeQueryRef": "customer_id"
+            }
+          ]
+        },
+        "event": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "churn_label"
+                }
+              },
+              "queryRef": "telecom_churn_model.churn_label",
+              "nativeQueryRef": "churn_label"
+            }
+          ]
+        },
+        "group": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "referred_a_friend"
+                }
+              },
+              "queryRef": "telecom_churn_model.referred_a_friend",
+              "nativeQueryRef": "referred_a_friend"
+            }
+          ]
+        },
+        "time": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "tenure_in_months"
+                }
+              },
+              "queryRef": "telecom_churn_model.tenure_in_months",
+              "nativeQueryRef": "tenure_in_months"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "survival": [
+        {
+          "properties": {
+            "measure": {
+              "expr": {
+                "Literal": {
+                  "Value": "'S'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Still subscribed by referral'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

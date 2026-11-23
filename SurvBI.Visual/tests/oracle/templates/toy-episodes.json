@@ -1,0 +1,14 @@
+[
+  {"episode_id":"A1","cohort_key":"A","duration":2,"event_observed":1,"event_type":1},
+  {"episode_id":"A2","cohort_key":"A","duration":3,"event_observed":0,"event_type":0},
+  {"episode_id":"A3","cohort_key":"A","duration":4,"event_observed":1,"event_type":1},
+  {"episode_id":"A4","cohort_key":"A","duration":4,"event_observed":0,"event_type":0},
+  {"episode_id":"B1","cohort_key":"B","duration":2,"event_observed":0,"event_type":0},
+  {"episode_id":"B2","cohort_key":"B","duration":4,"event_observed":0,"event_type":0},
+  {"episode_id":"C1","cohort_key":"C","duration":1,"event_observed":1,"event_type":1},
+  {"episode_id":"C2","cohort_key":"C","duration":1,"event_observed":1,"event_type":2},
+  {"episode_id":"C3","cohort_key":"C","duration":2,"event_observed":0,"event_type":0},
+  {"episode_id":"C4","cohort_key":"C","duration":3,"event_observed":1,"event_type":1},
+  {"episode_id":"D1","cohort_key":"D","duration":0,"event_observed":1,"event_type":1},
+  {"episode_id":"D2","cohort_key":"D","duration":0,"event_observed":0,"event_type":0}
+]

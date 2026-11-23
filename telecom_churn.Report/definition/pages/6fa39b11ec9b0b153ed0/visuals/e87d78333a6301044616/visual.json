@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "e87d78333a6301044616",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 1056,
+    "width": 1920,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "survBI2DEA05B69E66496F81B1676E5CEA7AFB",
+    "query": {
+      "queryState": {
+        "id": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "customer_id"
+                }
+              },
+              "queryRef": "telecom_churn_model.customer_id",
+              "nativeQueryRef": "customer_id"
+            }
+          ]
+        },
+        "event": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "churn_label"
+                }
+              },
+              "queryRef": "telecom_churn_model.churn_label",
+              "nativeQueryRef": "churn_label"
+            }
+          ]
+        },
+        "group": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "contract"
+                }
+              },
+              "queryRef": "telecom_churn_model.contract",
+              "nativeQueryRef": "contract"
+            }
+          ]
+        },
+        "time": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "tenure_in_months"
+                }
+              },
+              "queryRef": "telecom_churn_model.tenure_in_months",
+              "nativeQueryRef": "tenure_in_months"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

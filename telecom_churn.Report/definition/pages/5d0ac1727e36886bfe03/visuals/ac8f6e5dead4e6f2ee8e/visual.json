@@ -1,0 +1,145 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "ac8f6e5dead4e6f2ee8e",
+  "position": {
+    "x": 965,
+    "y": 10,
+    "z": 1000,
+    "height": 1060,
+    "width": 945,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "survBI2DEA05B69E66496F81B1676E5CEA7AFB",
+    "query": {
+      "queryState": {
+        "id": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "customer_id"
+                }
+              },
+              "queryRef": "telecom_churn_model.customer_id",
+              "nativeQueryRef": "customer_id"
+            }
+          ]
+        },
+        "event": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "churn_label"
+                }
+              },
+              "queryRef": "telecom_churn_model.churn_label",
+              "nativeQueryRef": "churn_label"
+            }
+          ]
+        },
+        "group": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "contract"
+                }
+              },
+              "queryRef": "telecom_churn_model.contract",
+              "nativeQueryRef": "contract"
+            }
+          ]
+        },
+        "time": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "tenure_in_months"
+                }
+              },
+              "queryRef": "telecom_churn_model.tenure_in_months",
+              "nativeQueryRef": "tenure_in_months"
+            }
+          ]
+        },
+        "entry": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "entry_months"
+                }
+              },
+              "queryRef": "telecom_churn_model.entry_months",
+              "nativeQueryRef": "entry_months"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Delayed-entry Kaplan–Meier (entry = tenure − 3)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

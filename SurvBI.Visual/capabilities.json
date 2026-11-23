@@ -1,0 +1,274 @@
+{
+  "dataRoles": [
+    {
+      "name": "id",
+      "kind": "Grouping",
+      "displayName": "Customer ID",
+      "description": "Unique customer / service-episode key. Required so identical tenure/churn records are not merged."
+    },
+    {
+      "name": "time",
+      "kind": "Grouping",
+      "displayName": "Tenure (survival time)",
+      "description": "Time from activation to churn, or to the observation cutoff if not churned. Never summed.",
+      "requiredTypes": [
+        {
+          "numeric": true
+        },
+        {
+          "integer": true
+        }
+      ]
+    },
+    {
+      "name": "event",
+      "kind": "Grouping",
+      "displayName": "Churn flag",
+      "description": "Churn event indicator (e.g. Yes/No or 1/0). 'No' customers are right-censored, not removed."
+    },
+    {
+      "name": "entry",
+      "kind": "Grouping",
+      "displayName": "Entry time (optional)",
+      "description": "Delayed-entry (left-truncation) time on the same scale as tenure: when the customer came under observation. Leave empty if every customer is observed from activation.",
+      "requiredTypes": [
+        {
+          "numeric": true
+        },
+        {
+          "integer": true
+        }
+      ]
+    },
+    {
+      "name": "group",
+      "kind": "Grouping",
+      "displayName": "Compare by",
+      "description": "Optional baseline cohort, e.g. contract type, offer, acquisition cohort."
+    }
+  ],
+  "dataViewMappings": [
+    {
+      "conditions": [
+        {
+          "id": {
+            "max": 1
+          },
+          "time": {
+            "max": 1
+          },
+          "event": {
+            "max": 1
+          },
+          "group": {
+            "max": 1
+          },
+          "entry": {
+            "max": 1
+          }
+        }
+      ],
+      "table": {
+        "rows": {
+          "select": [
+            {
+              "for": {
+                "in": "id"
+              }
+            },
+            {
+              "for": {
+                "in": "time"
+              }
+            },
+            {
+              "for": {
+                "in": "event"
+              }
+            },
+            {
+              "for": {
+                "in": "entry"
+              }
+            },
+            {
+              "for": {
+                "in": "group"
+              }
+            }
+          ],
+          "dataReductionAlgorithm": {
+            "window": {
+              "count": 30000
+            }
+          }
+        }
+      }
+    }
+  ],
+  "objects": {
+    "general": {
+      "properties": {
+        "filter": {
+          "type": {
+            "filter": true
+          }
+        }
+      }
+    },
+    "survival": {
+      "properties": {
+        "measure": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "S",
+                "displayName": "Survival S(t) – still subscribed"
+              },
+              {
+                "value": "F",
+                "displayName": "Cumulative churn 1 − S(t)"
+              },
+              {
+                "value": "H",
+                "displayName": "Cumulative hazard H(t) – Nelson–Aalen"
+              }
+            ]
+          }
+        },
+        "showCI": {
+          "type": {
+            "bool": true
+          }
+        },
+        "confLevel": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "0.9",
+                "displayName": "90%"
+              },
+              {
+                "value": "0.95",
+                "displayName": "95%"
+              },
+              {
+                "value": "0.99",
+                "displayName": "99%"
+              }
+            ]
+          }
+        },
+        "showCensor": {
+          "type": {
+            "bool": true
+          }
+        },
+        "zoomY": {
+          "type": {
+            "bool": true
+          }
+        },
+        "showMedian": {
+          "type": {
+            "bool": true
+          }
+        }
+      }
+    },
+    "eventCoding": {
+      "properties": {
+        "eventValues": {
+          "type": {
+            "text": true
+          }
+        },
+        "censorValues": {
+          "type": {
+            "text": true
+          }
+        }
+      }
+    },
+    "riskTable": {
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "tickInterval": {
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "support": {
+      "properties": {
+        "minAtRisk": {
+          "type": {
+            "integer": true
+          }
+        },
+        "fadeTail": {
+          "type": {
+            "bool": true
+          }
+        },
+        "landmark": {
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "axes": {
+      "properties": {
+        "timeUnit": {
+          "type": {
+            "text": true
+          }
+        },
+        "maxTime": {
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "text": {
+      "properties": {
+        "textSize": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "autoScale": {
+          "type": {
+            "bool": true
+          }
+        }
+      }
+    },
+    "cohorts": {
+      "properties": {
+        "maxCohorts": {
+          "type": {
+            "integer": true
+          }
+        },
+        "showLogRank": {
+          "type": {
+            "bool": true
+          }
+        }
+      }
+    }
+  },
+  "supportsHighlight": false,
+  "supportsLandingPage": true,
+  "supportsEmptyDataView": true,
+  "suppressDefaultTitle": false,
+  "privileges": []
+}

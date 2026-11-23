@@ -1,0 +1,17 @@
+{
+  "name": "survbi-visual",
+  "version": "1.2.0.2",
+  "private": true,
+  "description": "SurvBI: Power BI survival analysis custom visual",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npx tsx tests/stats.test.ts"
+  },
+  "dependencies": {
+    "powerbi-models": "^2.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

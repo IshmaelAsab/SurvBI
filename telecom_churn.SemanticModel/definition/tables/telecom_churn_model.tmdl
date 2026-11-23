@@ -1,0 +1,256 @@
+table telecom_churn_model
+	lineageTag: d1246f79-890f-4062-a132-f78aa20f6f0e
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a9276216-6153-4eec-b1c5-eacf8624de7d
+		summarizeBy: sum
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 26b1014f-fa07-4e70-82a3-f6157c94e6eb
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column age
+		dataType: int64
+		formatString: 0
+		lineageTag: 60f1a749-a7cb-4ef6-b628-f03d839e325a
+		summarizeBy: sum
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column senior_citizen
+		dataType: string
+		lineageTag: 3e9c0cdc-b768-4154-9673-90f4deb74f3d
+		summarizeBy: none
+		sourceColumn: senior_citizen
+
+		annotation SummarizationSetBy = Automatic
+
+	column married
+		dataType: string
+		lineageTag: 46cec6d3-7bcf-4f87-aa8b-2fe3269deb2f
+		summarizeBy: none
+		sourceColumn: married
+
+		annotation SummarizationSetBy = Automatic
+
+	column dependents
+		dataType: string
+		lineageTag: c565802a-2b51-4ab4-8d94-22a95c4f4d9a
+		summarizeBy: none
+		sourceColumn: dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_of_dependents
+		dataType: int64
+		formatString: 0
+		lineageTag: 32f21def-d248-472f-8152-1d69facb01b6
+		summarizeBy: sum
+		sourceColumn: number_of_dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	column referred_a_friend
+		dataType: string
+		lineageTag: 88949ddd-9c7f-468d-a737-10bb4823255d
+		summarizeBy: none
+		sourceColumn: referred_a_friend
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_of_referrals
+		dataType: int64
+		formatString: 0
+		lineageTag: b547526d-2154-4ac3-be3c-831cb5afafd5
+		summarizeBy: sum
+		sourceColumn: number_of_referrals
+
+		annotation SummarizationSetBy = Automatic
+
+	column offer
+		dataType: string
+		lineageTag: b35559c4-8560-4e61-b788-73b318681da2
+		summarizeBy: none
+		sourceColumn: offer
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone_service
+		dataType: string
+		lineageTag: 4ffcad0a-5d92-4913-b129-4419f87b7246
+		summarizeBy: none
+		sourceColumn: phone_service
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_monthly_long_distance_charges
+		dataType: double
+		lineageTag: b5110a35-437b-4be5-a256-e4aa329d321d
+		summarizeBy: sum
+		sourceColumn: avg_monthly_long_distance_charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column multiple_lines
+		dataType: string
+		lineageTag: 33122d53-216e-4bb8-b2cb-845ed7f3e9da
+		summarizeBy: none
+		sourceColumn: multiple_lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column internet_service
+		dataType: string
+		lineageTag: d87fc2c4-d56c-4c57-9710-9a9413a58374
+		summarizeBy: none
+		sourceColumn: internet_service
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_monthly_gb_download
+		dataType: int64
+		formatString: 0
+		lineageTag: 29ad1a16-6909-4695-bdab-189356b6ad68
+		summarizeBy: sum
+		sourceColumn: avg_monthly_gb_download
+
+		annotation SummarizationSetBy = Automatic
+
+	column online_security
+		dataType: string
+		lineageTag: ec9e66ca-aafc-49d4-aeb0-56d9ac94f64a
+		summarizeBy: none
+		sourceColumn: online_security
+
+		annotation SummarizationSetBy = Automatic
+
+	column online_backup
+		dataType: string
+		lineageTag: cfe98dae-3f00-4b61-be13-7e778a172296
+		summarizeBy: none
+		sourceColumn: online_backup
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_protection_plan
+		dataType: string
+		lineageTag: ca560da4-2ad5-466b-b996-37d6971a2645
+		summarizeBy: none
+		sourceColumn: device_protection_plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column premium_tech_support
+		dataType: string
+		lineageTag: d035a483-24fc-4b37-879a-5726a744d877
+		summarizeBy: none
+		sourceColumn: premium_tech_support
+
+		annotation SummarizationSetBy = Automatic
+
+	column streaming_tv
+		dataType: string
+		lineageTag: 41e2ecb3-1ec3-4680-b89e-bb373ac631ba
+		summarizeBy: none
+		sourceColumn: streaming_tv
+
+		annotation SummarizationSetBy = Automatic
+
+	column streaming_movies
+		dataType: string
+		lineageTag: 27cdc97c-559d-47ae-8483-9e2b70fb5dfc
+		summarizeBy: none
+		sourceColumn: streaming_movies
+
+		annotation SummarizationSetBy = Automatic
+
+	column streaming_music
+		dataType: string
+		lineageTag: 06cedf9b-29a2-4ee6-84a2-8dc4094583ac
+		summarizeBy: none
+		sourceColumn: streaming_music
+
+		annotation SummarizationSetBy = Automatic
+
+	column unlimited_data
+		dataType: string
+		lineageTag: 0d89b9b1-37f0-4a3e-b41d-af1686d2b381
+		summarizeBy: none
+		sourceColumn: unlimited_data
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract
+		dataType: string
+		lineageTag: 88a13f55-44bb-4629-a2bb-5481602f4c19
+		summarizeBy: none
+		sourceColumn: contract
+
+		annotation SummarizationSetBy = Automatic
+
+	column paperless_billing
+		dataType: string
+		lineageTag: 4d406357-d466-4fe2-ac08-b4c17b056a63
+		summarizeBy: none
+		sourceColumn: paperless_billing
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 57219e38-eece-427b-bf55-ae9de8029207
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column churn_label
+		dataType: string
+		lineageTag: ce57fb84-a69d-44de-bc56-ef03af2d0066
+		summarizeBy: none
+		sourceColumn: churn_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_in_months
+		dataType: int64
+		formatString: 0
+		lineageTag: 598fb315-a43f-45be-9770-14d2b43ff6a0
+		summarizeBy: sum
+		sourceColumn: tenure_in_months
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Delayed-entry (left-truncation) time: tenure at the start of the observed quarter, max(0, tenure - 3). Customers came under observation at this tenure; churn is only recorded within the quarter.
+	column entry_months = MAX(0, telecom_churn_model[tenure_in_months] - 3)
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f8c9e79-0ec3-4c46-9512-152d846f4c7b
+		summarizeBy: none
+
+	partition telecom_churn_model = m
+		mode: import
+		source =
+				let
+				    // DataFile: full path to data\telecom_churn_model.csv in your SurvBI clone (a web address also works).
+				    Raw = if Text.StartsWith(DataFile, "http") then Web.Contents(DataFile) else try Binary.Buffer(File.Contents(DataFile)) otherwise error Error.Record("DataFile not found", "Set the DataFile parameter (Home > Transform data > Edit parameters) to the full path of data\telecom_churn_model.csv in your SurvBI folder, then refresh.", DataFile),
+				    Source = Csv.Document(Raw,[Delimiter=",", Columns=28, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customer_id", Int64.Type}, {"gender", type text}, {"age", Int64.Type}, {"senior_citizen", type text}, {"married", type text}, {"dependents", type text}, {"number_of_dependents", Int64.Type}, {"referred_a_friend", type text}, {"number_of_referrals", Int64.Type}, {"offer", type text}, {"phone_service", type text}, {"avg_monthly_long_distance_charges", type number}, {"multiple_lines", type text}, {"internet_service", type text}, {"avg_monthly_gb_download", Int64.Type}, {"online_security", type text}, {"online_backup", type text}, {"device_protection_plan", type text}, {"premium_tech_support", type text}, {"streaming_tv", type text}, {"streaming_movies", type text}, {"streaming_music", type text}, {"unlimited_data", type text}, {"contract", type text}, {"paperless_billing", type text}, {"payment_method", type text}, {"churn_label", type text}, {"tenure_in_months", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

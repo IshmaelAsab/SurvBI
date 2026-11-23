@@ -1,0 +1,142 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "af7b5d9277ff690ad933",
+  "position": {
+    "x": 1200,
+    "y": 400,
+    "z": 2000,
+    "height": 260,
+    "width": 710,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "survBI2DEA05B69E66496F81B1676E5CEA7AFB",
+    "query": {
+      "queryState": {
+        "id": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "customer_id"
+                }
+              },
+              "queryRef": "telecom_churn_model.customer_id",
+              "nativeQueryRef": "customer_id"
+            }
+          ]
+        },
+        "event": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "churn_label"
+                }
+              },
+              "queryRef": "telecom_churn_model.churn_label",
+              "nativeQueryRef": "churn_label"
+            }
+          ]
+        },
+        "group": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "internet_service"
+                }
+              },
+              "queryRef": "telecom_churn_model.internet_service",
+              "nativeQueryRef": "internet_service"
+            }
+          ]
+        },
+        "time": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "tenure_in_months"
+                }
+              },
+              "queryRef": "telecom_churn_model.tenure_in_months",
+              "nativeQueryRef": "tenure_in_months"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "survival": [
+        {
+          "properties": {
+            "measure": {
+              "expr": {
+                "Literal": {
+                  "Value": "'F'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cumulative churn by internet service'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

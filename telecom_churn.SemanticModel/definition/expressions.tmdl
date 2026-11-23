@@ -1,0 +1,7 @@
+expression DataFile = "C:\SurvBI\data\telecom_churn_model.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: eed359f1-4115-406c-b8af-5ea67e0a9cbe
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

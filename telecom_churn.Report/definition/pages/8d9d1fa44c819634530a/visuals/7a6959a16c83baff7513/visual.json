@@ -1,0 +1,147 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "7a6959a16c83baff7513",
+  "position": {
+    "x": 10,
+    "y": 10,
+    "z": 0,
+    "height": 650,
+    "width": 1180,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "survBI2DEA05B69E66496F81B1676E5CEA7AFB",
+    "query": {
+      "queryState": {
+        "id": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "customer_id"
+                }
+              },
+              "queryRef": "telecom_churn_model.customer_id",
+              "nativeQueryRef": "customer_id"
+            }
+          ]
+        },
+        "event": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "churn_label"
+                }
+              },
+              "queryRef": "telecom_churn_model.churn_label",
+              "nativeQueryRef": "churn_label"
+            }
+          ]
+        },
+        "group": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "contract"
+                }
+              },
+              "queryRef": "telecom_churn_model.contract",
+              "nativeQueryRef": "contract"
+            }
+          ]
+        },
+        "time": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telecom_churn_model"
+                    }
+                  },
+                  "Property": "tenure_in_months"
+                }
+              },
+              "queryRef": "telecom_churn_model.tenure_in_months",
+              "nativeQueryRef": "tenure_in_months"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "survival": [
+        {
+          "properties": {
+            "measure": {
+              "expr": {
+                "Literal": {
+                  "Value": "'S'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Still subscribed by contract'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
