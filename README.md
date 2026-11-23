@@ -2,7 +2,7 @@
 
 **Survival Analysis for Business Intelligence**: a native Power BI custom visual that turns customer-level churn data into survival curves. Report authors don't need to write any statistical code.
 
-You bind a customer ID, a tenure and a churn flag. The visual then estimates how long customers stay subscribed, compares cohorts, and shows the uncertainty around each estimate.
+To try it, open the demo report (no install), or import the visual into your own report: see [Getting started](#getting-started). You bind a customer ID, a tenure and a churn flag. The visual then estimates how long customers stay subscribed, compares cohorts, and shows the uncertainty around each estimate.
 
 ![SurvBI visual: Kaplan–Meier curves by contract type with confidence bands, hover tooltip and numbers-at-risk table](images/survival-preview.png)
 
@@ -123,34 +123,42 @@ SurvBI/
 
 ## Getting started
 
-### Download the visual
+SurvBI ships as two separate things. Pick the one that matches what you want to do:
 
-**[⬇ Download survBI2DEA05B69E66496F81B1676E5CEA7AFB.1.2.0.2.pbiviz](https://github.com/IshmaelAsab/SurvBI/releases/download/v1.2.0.2/survBI2DEA05B69E66496F81B1676E5CEA7AFB.1.2.0.2.pbiviz)**. All versions are on the [Releases page](https://github.com/IshmaelAsab/SurvBI/releases).
+| You want to… | Use | What it is |
+|---|---|---|
+| **See SurvBI working right away** on sample data | `telecom_churn.pbip`, the demo report in this repository | A complete Power BI report that already contains the SurvBI visual and the data. Nothing to install. |
+| **Use SurvBI in your own reports** | `SurvBI-1.2.0.2.pbiviz` from [Releases](https://github.com/IshmaelAsab/SurvBI/releases) | The visual on its own, like a new chart type. You add it to a report. It is **not** a report, so Power BI can't open it with *File › Open*. |
 
-1. In Power BI Desktop, open the **Visualizations** pane.
-2. Select **… › Import a visual from a file** and choose the downloaded `.pbiviz`.
-3. Add the visual to the canvas and bind **Customer ID**, **Tenure** and **Churn flag**.
+### Option A: open the demo report
 
-Your organisation's settings may block custom visuals that aren't certified.
+1. Get the repository, either way:
+   - On GitHub, select **Code › Download ZIP**, unzip it, and rename the folder to `C:\SurvBI`; or
+   - clone it:
 
-### Try the demo report
+     ```bash
+     git clone https://github.com/IshmaelAsab/SurvBI.git C:\SurvBI
+     ```
 
-1. Open `telecom_churn.pbip` in Power BI Desktop. The data ships with the project, so the report opens fully loaded and the visual is already on the pages.
-2. The report has three pages:
+2. In that folder, double-click **`telecom_churn.pbip`** (or use *File › Open* in Power BI Desktop). The data and the visual are already inside, so the report opens fully loaded.
+3. The report has three pages:
    - **Survival by Contract**: one full-page visual comparing contract types.
    - **Survival Overview**: six tiles of different sizes showing S(t), 1 − S(t) and H(t) and the responsive layout.
    - **Left Truncation**: the same data with and without delayed entry (entry = tenure − 3). Ignoring delayed entry gives narrow but biased curves. Accounting for it gives wider bands, because only a few dozen customers are at risk at each tenure.
-3. Switch between S(t), 1 − S(t) and H(t), and use slicers or click legend items to see the estimates recompute.
+4. Switch between S(t), 1 − S(t) and H(t), and use slicers or click legend items to see the estimates recompute.
 
-**Refreshing the data.** The model reads [`data/telecom_churn_model.csv`](data/telecom_churn_model.csv) from the path in the **DataFile** parameter, which defaults to `C:\SurvBI\data\telecom_churn_model.csv`.
+**Refreshing the data** is optional, because the report opens with the data already loaded. The model reads [`data/telecom_churn_model.csv`](data/telecom_churn_model.csv) from the path in the **DataFile** parameter, which defaults to `C:\SurvBI\data\telecom_churn_model.csv`. If the repository is somewhere else, go to **Home › Transform data › Edit parameters**, set **DataFile** to the full path of `data\telecom_churn_model.csv`, then select **Refresh**. A wrong path gives a "DataFile not found" message saying which setting to change.
 
-- If you cloned into `C:\SurvBI`, Refresh works as is:
+### Option B: add SurvBI to your own report
 
-  ```bash
-  git clone https://github.com/IshmaelAsab/SurvBI.git C:\SurvBI
-  ```
+1. **[⬇ Download SurvBI-1.2.0.2.pbiviz](https://github.com/IshmaelAsab/SurvBI/releases/download/v1.2.0.2/SurvBI-1.2.0.2.pbiviz)**.
+2. Open your own report in Power BI Desktop, or start a new one and load your data.
+3. In the **Visualizations** pane, select **… (Get more visuals) › Import a visual from a file**, choose the `.pbiviz`, and confirm.
+4. The SurvBI icon appears in the Visualizations pane. Select it, then bind **Customer ID**, **Tenure** and **Churn flag** (optionally **Compare by** and **Entry time**).
 
-- Anywhere else, go to **Home › Transform data › Edit parameters**, set **DataFile** to the full path of `data\telecom_churn_model.csv` in your clone, then select **Refresh**. A wrong path gives a "DataFile not found" message saying which setting to change.
+> **Don't double-click the `.pbiviz` or open it with *File › Open*.** Power BI opens only reports that way, and shows *"does not have a valid file extension"*. A visual must be imported from the Visualizations pane, as in step 3.
+
+Your organisation's settings may block custom visuals that aren't certified.
 
 ### Build the visual from source
 
