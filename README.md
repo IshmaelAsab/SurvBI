@@ -110,9 +110,9 @@ SurvBI/
 │   ├── build.mjs               #   esbuild-based packager -> dist/*.pbiviz
 │   ├── tests/                  #   Golden fixtures, SciPy cross-checks, render harnesses
 │   └── TEST-STATUS.md          #   What has and has not been verified
-├── telecom_churn.pbip          # Demo Power BI project (open in Power BI Desktop)
-├── telecom_churn.Report/       #   Pages: Survival by Contract, Survival Overview, Left Truncation
-├── telecom_churn.SemanticModel/#   telecom_churn_model table (TMDL), DataFile parameter, cached data
+├── SurvBI.pbip                 # Demo Power BI project (open in Power BI Desktop)
+├── SurvBI.Report/              #   Pages: Survival by Contract, Survival Overview, Left Truncation
+├── SurvBI.SemanticModel/       #   telecom_churn_model table (TMDL), DataFile parameter, cached data
 ├── data/                       # telecom_churn_model.csv (7,043 customers) used by the demo
 ├── images/                     # Screenshots used in this README
 ├── PRIVACY.md                  # Privacy policy for the visual
@@ -123,12 +123,15 @@ SurvBI/
 
 ## Getting started
 
-SurvBI ships as two separate things. Pick the one that matches what you want to do:
+You need **Power BI Desktop** (Windows). There are two ways to use SurvBI. Both contain the same SurvBI visual, so pick the one that fits what you want to do:
 
-| You want to… | Use | What it is |
+| | **Option A: the demo report** | **Option B: the visual file** |
 |---|---|---|
-| **See SurvBI working right away** on sample data | `telecom_churn.pbip`, the demo report in this repository | A complete Power BI report that already contains the SurvBI visual and the data. Nothing to install. |
-| **Use SurvBI in your own reports** | `SurvBI-1.2.0.2.pbiviz` from [Releases](https://github.com/IshmaelAsab/SurvBI/releases) | The visual on its own, like a new chart type. You add it to a report. It is **not** a report, so Power BI can't open it with *File › Open*. |
+| **Best for** | Seeing SurvBI working in a minute, on sample data | Using SurvBI on your own data, in your own reports |
+| **File** | `SurvBI.pbip` in this repository | `SurvBI-1.2.0.2.pbiviz` from [Releases](https://github.com/IshmaelAsab/SurvBI/releases) |
+| **What it is** | A complete Power BI report: three pages, a data model and 7,043 sample customers, with SurvBI already on every page | The visual on its own, like adding a new chart type to Power BI. It isn't a report. |
+| **How to open it** | Double-click it, or *File › Open* in Power BI Desktop | Import it into a report from the **Visualizations** pane. *File › Open* doesn't work for a visual. |
+| **Download needed** | The repository (ZIP or clone). No separate visual download. | Only the `.pbiviz` file |
 
 ### Option A: open the demo report
 
@@ -140,7 +143,7 @@ SurvBI ships as two separate things. Pick the one that matches what you want to 
      git clone https://github.com/IshmaelAsab/SurvBI.git C:\SurvBI
      ```
 
-2. In that folder, double-click **`telecom_churn.pbip`** (or use *File › Open* in Power BI Desktop). The data and the visual are already inside, so the report opens fully loaded.
+2. In that folder, double-click **`SurvBI.pbip`** (or use *File › Open* in Power BI Desktop). The data and the visual are already inside, so the report opens fully loaded.
 3. The report has three pages:
    - **Survival by Contract**: one full-page visual comparing contract types.
    - **Survival Overview**: six tiles of different sizes showing S(t), 1 − S(t) and H(t) and the responsive layout.
