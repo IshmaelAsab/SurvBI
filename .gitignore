@@ -34,3 +34,14 @@ venv/
 .DS_Store
 Thumbs.db
 *.log
+
+# AI assistant prompts and instructions (kept local, not published)
+_Prompt.md
+*[Pp]rompt*.md
+prompts/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/
+.cursor/
+.cursorrules
