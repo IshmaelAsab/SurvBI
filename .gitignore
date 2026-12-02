@@ -45,3 +45,12 @@ GEMINI.md
 .claude/
 .cursor/
 .cursorrules
+
+# Personal notes, working files and drafts (kept local, not published)
+_staging/
+_backup/
+_brief/
+AGENT_BRIEF.md
+reviews/
+HANDOVER.md
+_doc/*_v0.*.docx
